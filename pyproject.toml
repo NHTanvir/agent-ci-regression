@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-ci-regression"
+version = "0.1.0"
+description = "Turn recorded AI agent runs into offline CI regression tests, inside pytest."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+authors = [{ name = "NHTanvir" }]
+keywords = ["ai-agents", "pytest-plugin", "regression-testing", "llm-testing", "cassettes", "opentelemetry"]
+classifiers = [
+  "Framework :: Pytest",
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+pytest = ["pytest>=8,<10", "httpx>=0.27,<1"]
+
+[project.scripts]
+agent-ci = "agent_ci_regression.cli:main"
+
+[project.entry-points.pytest11]
+agent_ci_regression = "agent_ci_regression.plugin"
+
+[dependency-groups]
+dev = [
+  "pytest==9.2.0",
+  "httpx>=0.27,<1",
+  "httpx2",
+  "openai",
+  "anthropic",
+  "ruff==0.17.7",
+  "mypy==2.4.1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_ci_regression"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p pytester"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
